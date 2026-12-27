@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="<{$xoops_langcode|default:''}>">
   <head>
-    <{assign var="bootstrap" value=$smarty.session.bootstrap|default:$session.bootstrap}>
+    <{assign var="bootstrap" value=$smarty.session.bootstrap|default:$session.bootstrap|default:'3'}>
     <!--目前$_SESSION['bootstrap']="<{$bootstrap|default:''}>"; -->
     <!--將目前的資料夾名稱，設定為樣板標籤變數 theme_name-->
     <{assign var="theme_name" value=$xoTheme->folderName}>
@@ -52,7 +52,7 @@
     <div id="xoops_theme_container" style="position:relative;width:<{$theme_width|default:''}>px;margin:<{$margin_top|default:''}>px auto 0 auto;padding:0px;">
     <{/if}>
 
-      <div <{if $theme_kind|substr:0:9=="bootstrap"}>class="row <{if $use_shadow=='1' and $shadow_include_logo=='1'}>xoops_content_shadow<{/if}>"<{/if}> id="xoops_theme_content" style="width:auto;">
+      <div <{if $theme_kind=="bootstrap" or $theme_kind=="bootstrap3"}>class="row <{if $use_shadow=='1' and $shadow_include_logo=='1'}>xoops_content_shadow<{/if}>"<{/if}> id="xoops_theme_content" style="width:auto;">
         <!-- logo -->
         <{if $logo_img and $logo_position=="page"}>
           <div style="background-color:<{$logo_bgcolor|default:''}>">
@@ -62,12 +62,12 @@
       </div>
 
 
-      <div <{if $theme_kind|substr:0:9=="bootstrap"}>class="row <{if $use_shadow=='1'}>xoops_content_shadow<{/if}>"<{/if}> id="xoops_theme_content" style="width:auto;">
-        <div <{if $theme_kind|substr:0:9=="bootstrap"}>class="col-sm-12"<{/if}>>
+      <div <{if $theme_kind=="bootstrap" or $theme_kind=="bootstrap3"}>class="row <{if $use_shadow=='1'}>xoops_content_shadow<{/if}>"<{/if}> id="xoops_theme_content" style="width:auto;">
+        <div <{if $theme_kind=="bootstrap" or $theme_kind=="bootstrap3"}>class="col-sm-12"<{/if}>>
           <div id="xoops_theme_content_display" style="<{$content_zone|default:''}>">
 
               <!-- 頁首 -->
-              <div <{if $theme_kind|substr:0:9=="bootstrap"}>class="row"<{/if}> id="xoops_theme_header">
+              <div <{if $theme_kind=="bootstrap" or $theme_kind=="bootstrap3"}>class="row"<{/if}> id="xoops_theme_header">
 
                   <!-- 導覽列 -->
                   <{if $navbar_pos!="default"}>
@@ -98,7 +98,7 @@
                   color:<{$footer_color|default:''}>;
                 }
                 </style>
-                <div id="xoops_theme_footer" <{if $theme_kind|substr:0:9=="bootstrap"}>class="row"<{/if}> style="clear:both;margin-bottom:<{$margin_bottom|default:''}>px;height:<{$footer_height|default:''}>;background:<{$footer_bgcolor|default:''}> <{if $footer_img|default:false}>url(<{$footer_img|default:''}>)<{/if}>;<{$foot_bg_css|default:''}>">
+                <div id="xoops_theme_footer" <{if $theme_kind=="bootstrap" or $theme_kind=="bootstrap3"}>class="row"<{/if}> style="clear:both;margin-bottom:<{$margin_bottom|default:''}>px;height:<{$footer_height|default:''}>;background:<{$footer_bgcolor|default:''}> <{if $footer_img|default:false}>url(<{$footer_img|default:''}>)<{/if}>;<{$foot_bg_css|default:''}>">
                   <{if $xoops_isadmin|default:false}>
                     <a href="<{$xoops_url}>/modules/system/admin.php?fct=preferences&op=show&confcat_id=3" class="block_config"></a>
                   <{/if}>
